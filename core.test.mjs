@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from'node:assert/strict';import{cents,allocate,balances,settle,csvCell}from'./core.mjs';
+const members=['a','b','c'].map(id=>({id}));
+test('largest remainder makes indivisible amounts exact and deterministic',()=>{assert.deepEqual(allocate(100,{a:1,b:1,c:1}),{a:34,b:33,c:33});assert.deepEqual(allocate(1001,{a:2,b:1,c:0}),{a:667,b:334,c:0});});
+test('decimal weights, exclusions and all-zero validation',()=>{assert.deepEqual(allocate(100,{a:0.25,b:0.75,c:0}),{a:25,b:75,c:0});assert.throws(()=>allocate(100,{a:0,b:0}));assert.throws(()=>cents(1.001));assert.throws(()=>allocate(100,{a:-1,b:2}));});
+test('a group ledger conserves money and recorded settlement closes balance',()=>{const e=[{payer:'a',amount:900,shares:allocate(900,{a:1,b:1,c:1})},{payer:'b',amount:100,shares:allocate(100,{a:1,b:1,c:0})}];let x=balances(members,e);assert.equal(x.total,1000);assert.equal(Object.values(x.ledger).reduce((a,m)=>a+m.net,0),0);assert.deepEqual(x.ledger.a,{paid:900,share:350,net:550,transfers:0});let transfers=settle(x.ledger);assert.equal(transfers.reduce((sum,t)=>sum+t.amount,0),550);assert.deepEqual(settle(balances(members,e,transfers).ledger),[])});
+test('rejects invalid expense/repayment records',()=>{assert.throws(()=>balances(members,[{payer:'a',amount:100,shares:{b:90}}]));assert.throws(()=>balances(members,[],[{from:'a',to:'a',amount:1}]))});
+test('CSV injection protection',()=>assert.equal(csvCell('=1+1'),'"\'=1+1"'));
