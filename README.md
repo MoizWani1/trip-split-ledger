@@ -3,6 +3,7 @@
 Friends regularly share accommodation, rides and meals, but may not all join every outing. [Metro Credit Union's group-trip guidance](https://advice.metrocu.org/money-management/spending/article/splitting-expenses-on-a-group-trip) recommends tracking each person's payments and deciding whether particular expenses should be equal or handled separately. FairFare gives the group a transparent ledger instead of trying to remember every payment at the end of a trip.
 
 ## Features
+- Travel journal with a live trip-pass summary and per-traveller paid-vs-allocated-share visualization.
 - Add group members with nicknames, log payer/date/description and expense amount.
 - Split any expense equally, proportionally with decimal weights (e.g. 2:1), or exclude people with weight 0. Live rounded share previews.
 - Calculate total costs, each person's individual paid/share values, net balance and suggested repayment transfers.
@@ -26,3 +27,5 @@ No external dependencies, accounts, payment processing, bank connectivity, track
 ## Interface preview
 
 ![Desktop application preview](screenshots/desktop.png)
+
+UI component attribution: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
